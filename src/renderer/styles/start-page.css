@@ -1,0 +1,193 @@
+.start-page {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+:root[data-theme="light"] .start-page {
+  background:
+    radial-gradient(circle at 50% 14%, rgba(139,199,207,.2), transparent 28%),
+    linear-gradient(135deg, #f4f5f6, #dfe4e8);
+}
+
+:root[data-theme="light"] .hero-search {
+  background: rgba(55, 61, 66, .34);
+  border-color: rgba(64, 75, 82, .18);
+}
+
+:root[data-theme="light"] .zvx-mark,
+:root[data-theme="light"] .site-grid button span,
+:root[data-theme="light"] .site-grid button svg {
+  background: rgba(242, 244, 246, .74);
+  color: #12161d;
+}
+
+.atmosphere {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(139, 199, 207, .1), transparent 24%),
+    radial-gradient(circle at 72% 62%, rgba(255, 255, 255, .035), transparent 18%),
+    conic-gradient(from 140deg at 50% 50%, transparent, rgba(139, 199, 207, .035), transparent, rgba(216, 173, 105, .03), transparent);
+  filter: blur(16px);
+  animation: atmosphere-drift 18s var(--zvx-ease) infinite alternate;
+}
+
+@keyframes atmosphere-drift {
+  from { transform: scale(1) rotate(-2deg); }
+  to { transform: scale(1.05) rotate(2deg); }
+}
+
+.hero-orbit {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  width: min(720px, calc(100% - 44px));
+  transform: translateY(-34px);
+}
+
+.zvx-mark {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 36px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.045)),
+    rgba(255,255,255,.05);
+  box-shadow: var(--zvx-shadow), var(--zvx-glow), inset 0 1px rgba(255,255,255,.12);
+  font: 900 58px/1 var(--font-display);
+  letter-spacing: -0.08em;
+}
+
+.brand-kicker {
+  margin: 0 0 30px;
+  color: var(--zvx-muted);
+  font-size: 13px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+
+.hero-search {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  width: min(674px, 100%);
+  height: 70px;
+  padding: 0 28px;
+  border: 1px solid var(--zvx-line-bright);
+  border-radius: 34px;
+  background: rgba(0,0,0,.36);
+  box-shadow:
+    0 22px 80px rgba(0,0,0,.32),
+    0 0 90px rgba(139,199,207,.055),
+    inset 0 1px rgba(255,255,255,.05);
+  color: var(--zvx-muted);
+  backdrop-filter: blur(var(--zvx-blur));
+  transition: border-color var(--zvx-slow), box-shadow var(--zvx-slow), transform var(--zvx-slow);
+}
+
+.hero-search:focus-within {
+  transform: translateY(-1px);
+  border-color: rgba(139,199,207,.45);
+  box-shadow:
+    0 28px 100px rgba(0,0,0,.4),
+    var(--zvx-glow),
+    inset 0 1px rgba(255,255,255,.08);
+}
+
+.hero-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--zvx-text);
+  padding-left: 16px;
+  font-size: 19px;
+}
+
+.site-grid {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  max-width: 640px;
+  margin-top: 54px;
+}
+
+.site-grid button {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: 92px;
+  border: 0;
+  background: transparent;
+  color: var(--zvx-muted);
+  cursor: pointer;
+}
+
+.site-grid button span,
+.site-grid button svg {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid var(--zvx-line);
+  border-radius: 16px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.035)),
+    rgba(255,255,255,.035);
+  box-shadow: inset 0 1px rgba(255,255,255,.06);
+  transition: transform var(--zvx-slow), border-color var(--zvx-slow), box-shadow var(--zvx-slow), color var(--zvx-slow);
+}
+
+.site-grid strong {
+  max-width: 90px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.site-grid button:hover {
+  color: var(--zvx-text);
+}
+
+.site-grid button:hover span,
+.site-grid button:hover svg {
+  transform: translateY(-4px);
+  border-color: rgba(139,199,207,.34);
+  box-shadow: var(--zvx-glow), inset 0 1px rgba(255,255,255,.08);
+}
+
+.project-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.project-links button {
+  border: 0;
+  background: transparent;
+  color: var(--zvx-faint);
+  cursor: pointer;
+  transition: color var(--zvx-fast);
+}
+
+.project-links button:hover {
+  color: var(--zvx-cyan);
+}
+
+.project-links span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--zvx-line-bright);
+}
